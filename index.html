@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Security Check</title>
+
+<style>
+body{
+  background:#0b0b0b;
+  color:#c9ffd8;
+  font-family: monospace;
+  padding:16px;
+}
+
+#t{
+  white-space:pre-wrap;
+  line-height:1.5;
+  font-size:15px;
+}
+
+.cursor{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Moin highlight */
+.moin{
+  font-size:24px;
+  font-weight:bold;
+  animation: mc 1s infinite;
+}
+@keyframes mc{
+  0%{color:#00e5ff}
+  50%{color:#7cff00}
+  100%{color:#00e5ff}
+}
+
+/* Loader */
+.loader{
+  border:1px solid #2aff7a;
+  height:10px;
+  margin:10px 0 4px;
+}
+.bar{
+  height:100%;
+  width:0%;
+  background:#2aff7a;
+}
+.percent{
+  font-size:14px;
+  color:#9cffc1;
+  text-align:right;
+}
+
+/* Last line */
+.status{
+  margin-top:14px;
+  font-size:22px;
+  font-weight:bold;
+  color:#ffd36e;
+}
+
+/* Popup */
+.popup{
+  display:none;
+  border:1px solid #ff6b6b;
+  padding:12px;
+  margin-top:12px;
+  color:#ff6b6b;
+}
+</style>
+</head>
+
+<body>
+
+<div id="t"></div><span class="cursor">▌</span>
+
+<div class="loader"><div class="bar" id="bar"></div></div>
+<div class="percent" id="percent">0%</div>
+
+<div class="status">হাতি সোহাগে ছোট ভাই</div>
+
+<div class="popup" id="p">⚠ Security Notice: Unusual activity confirmed</div>
+
+<script>
+const text = `
+Security check running…
+Verifying device integrity…
+Network latency normal
+Location: Jessore Sadar
+-----------------------
+
+Hacking WhatsApp data...
+hackd by.. Moin...
+
+Hacking Facebook data...
+hackd by.. Moin...
+
+Hacking TikTok data...
+hackd by.. Moin...
+
+Hacking Bkash / Nagad...
+hackd by.. Moin...
+
+-----------------------
+Process completed
+`;
+
+let i=0, speed=32;
+const t=document.getElementById("t");
+const bar=document.getElementById("bar");
+const percent=document.getElementById("percent");
+
+/* vibration (mobile only) */
+function softVibe(){ if(navigator.vibrate) navigator.vibrate([120,80,120]); }
+function strongVibe(){ if(navigator.vibrate) navigator.vibrate([400,120,400,120,600]); }
+
+/* typewriter */
+function type(){
+  if(i<text.length){
+    if(text.substr(i,4)==="Moin"){
+      t.innerHTML+=`<span class="moin">Moin</span>`;
+      i+=4; softVibe();
+    }else{
+      t.innerHTML+=text[i++];
+    }
+    setTimeout(type,speed);
+  }else{
+    setTimeout(()=>{
+      document.getElementById("p").style.display="block";
+      strongVibe();
+    },700);
+  }
+}
+type();
+
+/* % LOADING */
+let p=0;
+const loaderTimer=setInterval(()=>{
+  p+=1;
+  bar.style.width=p+"%";
+  percent.textContent=p+"%";
+  if(p>=100) clearInterval(loaderTimer);
+}, 70); // speed (ms)
+
+/* subtle background vibration */
+setInterval(softVibe, 10000);
+</script>
+
+</body>
+</html>
